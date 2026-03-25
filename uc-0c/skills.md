@@ -3,14 +3,14 @@
 # Delete these comments before committing.
 
 skills:
-  - name: [skill_name]
-    description: [One sentence — what does this skill do?]
-    input: [What does it receive? Type and format.]
-    output: [What does it return? Type and format.]
-    error_handling: [What does it do when input is invalid or ambiguous?]
+  - name: load_dataset
+    description: Reads CSV, validates columns, and reports null count and their specific rows before returning the data.
+    input: file path to the CSV dataset (string).
+    output: dataframe or list of validated dictionaries.
+    error_handling: Return error if file cannot be read or expected columns are missing.
 
-  - name: [second_skill_name]
-    description: [One sentence]
-    input: [Type and format]
-    output: [Type and format]
-    error_handling: [What does it do when input is invalid or ambiguous?]
+  - name: compute_growth
+    description: Takes ward, category, and growth_type context, and returns a per-period table showing the formula used alongside each result.
+    input: ward (string), category (string), growth_type (string), valid dataset.
+    output: structured table (list of dicts) with period, computed growth, and formula shown per row.
+    error_handling: Raise an alert and refuse to compute if growth_type is not provided.

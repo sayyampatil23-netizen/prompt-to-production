@@ -3,14 +3,14 @@
 # Delete these comments before committing.
 
 skills:
-  - name: [skill_name]
-    description: [One sentence — what does this skill do?]
-    input: [What does it receive? Type and format.]
-    output: [What does it return? Type and format.]
-    error_handling: [What does it do when input is invalid or ambiguous?]
+  - name: classify_complaint
+    description: Classifies a single citizen complaint row into priority, category, reason, and flag.
+    input: A single string description of the citizen complaint.
+    output: category (string), priority (string), reason (string), flag (string or blank)
+    error_handling: Return category "Other", priority "Low", flag "NEEDS_REVIEW", reason "Ambiguous" if description cannot be parsed or categorized.
 
-  - name: [second_skill_name]
-    description: [One sentence]
-    input: [Type and format]
-    output: [Type and format]
-    error_handling: [What does it do when input is invalid or ambiguous?]
+  - name: batch_classify
+    description: Reads input CSV, applies classify_complaint per row, writes output CSV.
+    input: file path to input CSV (string), file path for output CSV (string)
+    output: A CSV file containing the classifications.
+    error_handling: Skips row, logs an error message, and continues down the CSV.
